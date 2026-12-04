@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: uptime-monitor
+  namespace: monitor-app
+  labels:
+    app: uptime-monitor
+spec:
+  type: NodePort
+  selector:
+    app: uptime-monitor
+  ports:
+    - port: 8000
+      targetPort: 8000
+      nodePort: 30080
